@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Título de la tarea -->
+        <TextView
+            android:text="Título de la tarea *"
+            android:textColor="#B0B0B0"
+            android:textSize="12sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"/>
+
+        <EditText
+            android:id="@+id/etTaskTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Ej: Revisar inventario"
+            android:textColorHint="#666666"
+            android:textColor="#FFFFFF"
+            android:inputType="textCapSentences"
+            android:background="@drawable/input_dark_bg"
+            android:padding="12dp"
+            android:maxLines="2"/>
+
+        <!-- Descripción -->
+        <TextView
+            android:text="Descripción"
+            android:textColor="#B0B0B0"
+            android:textSize="12sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="4dp"/>
+
+        <EditText
+            android:id="@+id/etTaskDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Detalles adicionales..."
+            android:textColorHint="#666666"
+            android:textColor="#FFFFFF"
+            android:inputType="textMultiLine|textCapSentences"
+            android:background="@drawable/input_dark_bg"
+            android:padding="12dp"
+            android:minLines="2"
+            android:maxLines="4"
+            android:gravity="top"/>
+
+        <!-- Prioridad -->
+        <TextView
+            android:text="Prioridad"
+            android:textColor="#B0B0B0"
+            android:textSize="12sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="4dp"/>
+
+        <Spinner
+            android:id="@+id/spinnerPriority"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/input_dark_bg"
+            android:popupBackground="#2A2A2A"/>
+
+        <!-- Asignado a -->
+        <TextView
+            android:text="Asignar a"
+            android:textColor="#B0B0B0"
+            android:textSize="12sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="4dp"/>
+
+        <Spinner
+            android:id="@+id/spinnerAssigned"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/input_dark_bg"
+            android:popupBackground="#2A2A2A"/>
+
+        <!-- Fecha y hora límite -->
+        <TextView
+            android:text="Fecha y hora límite"
+            android:textColor="#B0B0B0"
+            android:textSize="12sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="4dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btnPickDate"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:text="📅 Elegir fecha"
+                android:textSize="13sp"
+                android:backgroundTint="#1F9E89"
+                android:textColor="#FFFFFF"/>
+
+            <TextView
+                android:id="@+id/tvSelectedDate"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Sin fecha seleccionada"
+                android:textColor="#B0B0B0"
+                android:textSize="13sp"
+                android:layout_marginStart="12dp"/>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="16dp"/>
+
+    </LinearLayout>
+</ScrollView>

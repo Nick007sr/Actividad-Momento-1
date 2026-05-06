@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <!-- APP BAR -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/surface_dark"
+        app:elevation="4dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="12dp">
+
+            <!-- Título principal -->
+            <TextView
+                android:text="📋 Gestión de Tareas"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <!-- Subtítulo tienda -->
+            <TextView
+                android:text="Mi Tienda — Personal"
+                android:textSize="13sp"
+                android:textColor="@color/text_secondary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" />
+
+            <!-- Contador de tareas -->
+            <TextView
+                android:id="@+id/tvTaskCount"
+                android:text="Tareas: 0 total · 0 completadas"
+                android:textSize="12sp"
+                android:textColor="@color/accent_teal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" />
+
+        </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <!-- Leyenda de prioridades -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="10dp"
+            android:gravity="center_vertical"
+            android:background="@color/surface_dark_2">
+
+            <TextView android:text="Prioridad:" android:textColor="@color/text_secondary"
+                android:textSize="12sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+            <View android:layout_width="10dp" android:layout_height="10dp"
+                android:background="@drawable/circle_priority"
+                android:backgroundTint="@color/priority_high"
+                android:layout_marginStart="12dp"/>
+            <TextView android:text=" Alta" android:textColor="@color/priority_high"
+                android:textSize="12sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+            <View android:layout_width="10dp" android:layout_height="10dp"
+                android:background="@drawable/circle_priority"
+                android:backgroundTint="@color/priority_medium"
+                android:layout_marginStart="12dp"/>
+            <TextView android:text=" Media" android:textColor="@color/priority_medium"
+                android:textSize="12sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+            <View android:layout_width="10dp" android:layout_height="10dp"
+                android:background="@drawable/circle_priority"
+                android:backgroundTint="@color/priority_low"
+                android:layout_marginStart="12dp"/>
+            <TextView android:text=" Baja" android:textColor="@color/priority_low"
+                android:textSize="12sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+
+            <TextView
+                android:text="← Desliza para eliminar"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"/>
+        </LinearLayout>
+
+        <!-- RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewTasks"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingBottom="80dp"
+            android:paddingTop="8dp" />
+
+        <!-- Estado vacío -->
+        <TextView
+            android:id="@+id/tvEmptyState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🎉 ¡No hay tareas pendientes!\nPresiona el botón + para agregar una."
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp"
+            android:gravity="center"
+            android:padding="40dp"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+    <!-- FAB -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAddTask"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="20dp"
+        android:contentDescription="Agregar tarea"
+        android:src="@drawable/ic_add"
+        app:backgroundTint="@color/accent_teal"
+        app:tint="@color/bg_dark"
+        app:elevation="8dp" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
